@@ -1,0 +1,45 @@
+{
+  "name": "json-string-formatter",
+  "displayName": "JSON String Formatter",
+  "description": "从文本中提取字符串里的 JSON 并格式化，支持不完全合法的 JSON（JSON5）",
+  "version": "0.0.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/supresu/json-string-formatter.git"
+  },
+  "license": "MIT",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "src/extension.js",
+  "activationEvents": [
+    "onCommand:json-formatter.extractAndFormat"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "json-formatter.extractAndFormat",
+        "title": "提取并格式化字符串中的 JSON"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "json-formatter.extractAndFormat",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "postinstall": "node -e \"require('fs').existsSync('node_modules/json5')||console.log('json5 未安装');\"",
+    "test:format": "node scripts/test_format.js"
+  },
+  "dependencies": {
+    "json5": "^2.2.3"
+  }
+}
